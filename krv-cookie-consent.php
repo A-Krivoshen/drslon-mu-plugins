@@ -108,9 +108,12 @@ html[data-theme="dark"] .krv-cookie-modal__panel{background:#1a1f2e;color:#e8ecf
 html[data-theme="dark"] .krv-cookie-modal__lead,html[data-theme="dark"] .krv-cookie-modal__hint{color:#a8b0c0}
 html[data-theme="dark"] .krv-cookie-modal__row{border-color:rgba(255,255,255,.08)}
 @media(max-width:560px){
-  .krv-cookie-bar{padding:10px 12px}
-  .krv-cookie-bar__actions{width:100%}
-  .krv-cookie-btn{flex:1 1 auto;text-align:center}
+  .krv-cookie-bar{padding:8px 10px}
+  .krv-cookie-bar__inner{gap:8px}
+  .krv-cookie-bar__text{flex:1 1 100%;font-size:.78rem;line-height:1.3}
+  .krv-cookie-bar__actions{width:100%;gap:6px}
+  .krv-cookie-btn{flex:1 1 auto;text-align:center;padding:8px 10px;font-size:.82rem}
+  .krv-cookie-btn--link{flex:0 0 auto;padding:8px 6px}
 }
 /* Reserve space so fixed bar does not cover footer links */
 html.krv-cookie-bar-open{scroll-padding-bottom:var(--krv-cookie-bar-space,96px)}
@@ -120,8 +123,7 @@ html.krv-cookie-bar-open body{padding-bottom:var(--krv-cookie-bar-space,96px)!im
 <div id="krv-cookie-bar" class="krv-cookie-bar" role="dialog" aria-live="polite" aria-label="Уведомление о cookie" hidden>
 	<div class="krv-cookie-bar__inner">
 		<p class="krv-cookie-bar__text">
-			Сайт использует cookie, аналитику (Метрика, Top100) и рекомендательный виджет Яндекса (РСЯ).
-			По умолчанию всё включено, можно отключить.
+			Cookie, аналитика и РСЯ включены. Можно отключить.
 			<a href="<?php echo $policy; ?>">Политика</a>
 		</p>
 		<div class="krv-cookie-bar__actions">
