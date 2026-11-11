@@ -1,0 +1,49 @@
+/* Stackable and Kadence are gone. Old blocks stay in posts. Keep them inside the column. */
+
+.stk-row,
+.wp-block-stackable-columns,
+.wp-block-stackable-column,
+.wp-block-stackable-button,
+.wp-block-kadence-column,
+.kt-inside-inner-col {
+	max-width: 100%;
+	min-width: 0;
+}
+
+.stk-block-table-of-contents {
+	display: none;
+}
+
+.stk-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	box-sizing: border-box;
+	min-height: 44px;
+	padding: 0.7rem 1rem;
+	border-radius: 12px;
+	color: #fff;
+	font-weight: 650;
+	line-height: 1.3;
+	text-decoration: none;
+}
+
+.stk-button:hover,
+.stk-button:focus {
+	color: #fff;
+	text-decoration: none;
+}
+
+.stk-button svg {
+	width: 18px;
+	height: 18px;
+	flex: 0 0 auto;
+	fill: currentColor;
+}
+
+.stk-block-divider__hr {
+	border: 0;
+	border-top: 1px solid rgba(23, 33, 51, 0.14);
+	margin: 1.25rem 0;
+}
