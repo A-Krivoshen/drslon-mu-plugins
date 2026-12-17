@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $krv_ai_uri = (string) parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
 $krv_ai_accept = (string) ( $_SERVER['HTTP_ACCEPT'] ?? '' );
-$krv_ai_pulse = str_contains( $krv_ai_uri, '/feed/drslon-pulse-feed' ) || str_contains( $krv_ai_uri, '/feed/ai-pulse.md' );
+$krv_ai_pulse = str_contains( $krv_ai_uri, '/feed/ai-pulse-rss' ) || str_contains( $krv_ai_uri, '/feed/ai-pulse.md' );
 $krv_ai_md    = stripos( $krv_ai_accept, 'text/markdown' ) !== false;
 if ( ( $krv_ai_pulse || $krv_ai_md ) && ! defined( 'DONOTCACHEPAGE' ) ) {
 	define( 'DONOTCACHEPAGE', true );
@@ -164,7 +164,7 @@ function krv_ai_pulse_rss(): void {
 		};
 		echo '<title>' . $xml( $title ) . '</title>';
 		echo '<link>' . $xml( (string) get_permalink( $post ) ) . '</link>';
-		echo '<pubDate>' . $xml( (string) get_the_date( 'r', $post ) ) . '</pubDate>';
+		echo '<pubDate>' . $xml( (string) get_post_time( 'r', true, $post ) ) . '</pubDate>';
 		echo '<description>' . $xml( mb_substr( $excerpt, 0, 400, 'UTF-8' ) ) . '</description>';
 		echo '</item>';
 	}
@@ -200,7 +200,7 @@ add_action(
 			$trim = '/';
 		}
 
-		if ( $trim === '/feed/drslon-pulse-feed' ) {
+		if ( $trim === '/feed/ai-pulse-rss' ) {
 			krv_ai_pulse_rss();
 		}
 		if ( $trim === '/feed/ai-pulse.md' ) {
@@ -283,7 +283,7 @@ Allow: /en/llms-full.txt
 Allow: /en/ai.txt
 Allow: /en/agents.md
 Allow: /feed/ai-pulse.md
-Allow: /feed/drslon-pulse-feed/
+Allow: /feed/ai-pulse-rss/
 Allow: /.well-known/api-catalog
 Allow: /.well-known/agent.json
 Allow: /.well-known/agent-index.json
